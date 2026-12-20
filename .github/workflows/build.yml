@@ -39,3 +39,7 @@ jobs:
         with:
           name: mahoraga-mod-jar
           path: mahoraga-fabric-1.21.11/mahoraga-fabric-1.21.11/build/libs/*.jar
+path: |
+            **/build/libs/*.jar
+            !**/build/libs/*-sources.jar
+            !**/build/libs/*-dev.jar
