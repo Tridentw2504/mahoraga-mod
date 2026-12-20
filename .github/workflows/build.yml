@@ -24,12 +24,12 @@ jobs:
       - name: Setup Gradle & Build
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.14'
+          gradle-version: '9.2.0'
 
       - name: Build JAR
         run: |
           if [ ! -f ./gradlew ]; then
-            gradle wrapper --gradle-version 8.14 --distribution-type bin
+            gradle wrapper --gradle-version 9.2.0 --distribution-type bin
           fi
           chmod +x gradlew
           ./gradlew build --no-daemon
