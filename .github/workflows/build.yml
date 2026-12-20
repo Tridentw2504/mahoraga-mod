@@ -13,16 +13,24 @@ jobs:
         working-directory: mahoraga-fabric-1.21.11/mahoraga-fabric-1.21.11
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Build with Gradle Wrapper
+      - name: Setup Gradle & Build
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14'
+
+      - name: Build JAR
         run: |
+          if [ ! -f ./gradlew ]; then
+            gradle wrapper --gradle-version 8.14 --distribution-type bin
+          fi
           chmod +x gradlew
           ./gradlew build --no-daemon
 
