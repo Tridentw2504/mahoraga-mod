@@ -39,7 +39,7 @@ public abstract class LivingEntityMixin {
             double dx = attacker.getX() - player.getX();
             double dz = attacker.getZ() - player.getZ();
             attacker.addVelocity(dx * 0.5, 0.35, dz * 0.5);
-            attacker.velocityModified = true;
+            attacker.velocityDirty = true;
         }
 
         return modifiedAmount;
